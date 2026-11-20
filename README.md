@@ -1,4 +1,4 @@
-# cba.ed.claculator
+# cba.ed.calculator
 This code contains both UI and server code separately and combined. 
 It is an RShiny app that dsplays a calculator. 
 The calculator pulls from College Scorecard data to input projected earnings and cost of attendance figures for a user's selected college and program.
