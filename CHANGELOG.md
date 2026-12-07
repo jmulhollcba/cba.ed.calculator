@@ -2,6 +2,13 @@
 
 Changes made to `app.R` during development, oldest first, with what each one does.
 
+## Version 4.1 (ED Calculator_4.1.R, also saved as app.R)
+- **Brand colors**: navy `#012169`, blue `#418FDE` and accent `#FDB827` in the `PAL` block (header, headings, sliders, links and the header rule).
+- **School dropdown prompt**: the empty option now reads "Start typing to seach for your school" (was "Enter values manually").
+- **New starting values**: years in school 2 (was 4), scholarships and grants $0 (was $20,000), savings and family contributions $0 (was $10,000).
+- **Not changed**: the `CHART` colors for the payoff lines and bars still use the earlier palette.
+- Files were saved with Unix line endings so the diff shows only these changes.
+
 ## Fixes to the original app
 - **Load `openxlsx` properly / drop `install.packages()`**: the app no longer reinstalls packages on every launch. Shinyapps.io installs from `library()` calls.
 - **Consistent column names**: the UI and server now use the same columns (`INSTNM`, `CIPDESC`, `EARN_MDN_4YR`) through constants at the top of the file.

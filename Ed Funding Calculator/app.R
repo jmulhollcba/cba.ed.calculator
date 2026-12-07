@@ -100,15 +100,15 @@ fmt_money <- function(x) paste0(ifelse(x < 0, "-$", "$"), formatC(abs(x), format
 # association style; replace the hex codes with your official brand colors and
 # the whole app (page, cards, sliders, charts) updates.
 PAL <- list(
-  navy   = "#0B2A4A",  # header, headings, table headers
-  blue   = "#1F5FA8",  # buttons, sliders, links, focus rings
+  navy   = "#012169",  # header, headings, table headers
+  blue   = "#418FDE",  # buttons, sliders, links, focus rings
   sky    = "#E8EFF8",  # light tint for nested panels and callouts
   bg     = "#F3F5F9",  # page background
   card   = "#FFFFFF",  # card background
   ink    = "#1B2430",  # body text
   muted  = "#5B6676",  # secondary text
   line   = "#D9DFE8",  # borders and gridlines
-  accent = "#C8A24A",  # thin accent rule under the header
+  accent = "#FDB827",  # thin accent rule under the header
   good   = "#1B7F3B",  # positive numbers
   bad    = "#C00000"   # warnings and negative numbers
 )
@@ -230,7 +230,7 @@ ui <- fluidPage(
       h4("1. School & Program (optional)"),
       selectInput("school",
                   "School",
-                  choices = c("Enter values manually" = "",
+                  choices = c("Start typing to seach for your school" = "",
                               sort(unique(school_data[[COL_SCHOOL]])))),
       selectInput("program",
                   "Program",
@@ -249,13 +249,13 @@ ui <- fluidPage(
         sliderInput("work_pct", "Share of current income you'll keep earning while in school (%)",
                     0, 100, 100, step = 5)
       ),
-
+      
       hr(),
       h4("3. School Costs"),
       numericInput("cost_per_year", "Total cost of attendance per year ($)", 30000, min = 0, step = 500),
-      numericInput("years_school", "Years in school", 4, min = 1, max = 10, step = 0.5),
-      numericInput("grants", "Total scholarships & grants ($)", 20000, min = 0, step = 500),
-      numericInput("savings", "Savings / family contributions / work earnings ($)", 10000, min = 0, step = 500),
+      numericInput("years_school", "Years in school", 2, min = 1, max = 10, step = 0.5),
+      numericInput("grants", "Total scholarships & grants ($)", 0, min = 0, step = 500),
+      numericInput("savings", "Savings / family contributions / work earnings ($)", 0, min = 0, step = 500),
       
       hr(),
       h4("4. Loans"),
@@ -455,7 +455,7 @@ server <- function(input, output, session) {
     div(class = paste("metric", ifelse(b$left >= 0, "good", "bad")),
         h3(fmt_money(b$left)), p("Monthly take-home left over"))
   })
-
+  
   # Years (from today) until each school path catches up to staying in the
   # current job. NA means it doesn't catch up within the projection period.
   breakeven <- reactive({
@@ -466,9 +466,9 @@ server <- function(input, output, session) {
     }
     list(nowork = first_year(d$school_nowork), work = first_year(d$school_work))
   })
-
+  
   show_years <- function(x) if (is.na(x)) paste0(HORIZON, "+ yrs") else sprintf("%.1f yrs", x)
-
+  
   output$box_payoff_stop <- renderUI({
     div(class = "metric", h3(show_years(breakeven()$nowork)),
         p("Years to payoff: stop working"))
@@ -610,14 +610,14 @@ server <- function(input, output, session) {
       Scenario = factor(rep(lv, each = nrow(d)), levels = lv)
     )
     long$Chosen <- long$Scenario == chosen
-
+    
     # X-axis ends at the "stop working" payoff year (falls back to the full
     # projection if that path never catches up). Trimming the data, rather than
     # just zooming, lets the y-axis fit the visible range.
     x_max <- breakeven()$nowork
     if (is.na(x_max)) x_max <- HORIZON
     long <- long[long$Year <= x_max, ]
-
+    
     ggplot(long, aes(Year, Cumulative, color = Scenario, linewidth = Chosen)) +
       geom_hline(yintercept = 0, color = "grey60") +
       geom_line() +
