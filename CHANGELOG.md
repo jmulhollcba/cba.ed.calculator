@@ -8,6 +8,7 @@ Changes made to `app.R` during development, oldest first, with what each one doe
 - **New starting values**: years in school 2 (was 4), scholarships and grants $0 (was $20,000), savings and family contributions $0 (was $10,000).
 - **Not changed**: the `CHART` colors for the payoff lines and bars still use the earlier palette.
 - Files were saved with Unix line endings so the diff shows only these changes.
+- **Data file added**: `grad.school.data.csv` (7,354 rows, 1,283 schools; columns `INSTNM`, `CIPDESC`, `CREDDESC`, `EARN_MDN_*`) sits next to `app.R`. The hidden byte-order mark at the start of the file was removed so R reads the first column name correctly.
 
 ## Fixes to the original app
 - **Load `openxlsx` properly / drop `install.packages()`**: the app no longer reinstalls packages on every launch. Shinyapps.io installs from `library()` calls.
